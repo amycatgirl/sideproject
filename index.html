@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>stoat</title>
+</head>
+<body>
+    <div id="debug-overlay" class="hidden">
+        <fieldset>
+            <legend>switch screens</legend>
+            <button id="dbg-switch-app">app</button>
+            <button id="dbg-switch-login">login</button>
+        </fieldset>
+    </div>
+    <div id="login" class="login">
+        <h1>client</h1>
+        <form id="test">
+            <div class="instance">
+                <label for="api">instance</label>
+                <input id="api" type="text" placeholder="api url" value="https://api.stoat.chat/"/>
+                <p>don't change this if you don't know what it means</p>
+            </div>
+            <fieldset>
+                <legend>Log in</legend>
+                <div>
+                    <label for="email">email</label>
+                    <input id="email" type="email" placeholder="joe@example.com"/>
+                </div>
+                <div>
+                    <label for="password">password</label>
+                    <input id="password" type="password" placeholder="mysupersecurepassword"></input>
+                </div>
+                <button type="submit">Log in</button>
+            </fieldset>
+
+            <p>
+                <!-- TODO: change this link with the instance -->
+                <a id="create-account-external" href="https://stoat.chat/login/create" target="_blank">No account? Create one on your host.</a>
+            </p>
+        </form>
+        <details>
+            <summary>developer tools</summary>
+            <form id="with-token">
+                <fieldset>
+                    <legend>log in with token</legend>
+                    <div>
+                        <input type="radio" id="token-user" name="token" value="user"/>
+                        <label for="user">user</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="token-bot" name="token" value="bot"/>
+                        <label for="token">bot</label>
+                    </div>
+                    <br />
+                    <div>
+                        <input id="token" type="password" placeholder="your token" />
+                    </div>
+
+                    <button type="submit">Log in with token</button>
+                </fieldset>
+            </form>
+        </details>
+    </div>
+    <div class="sidelayout hidden" id="app">
+        <div class="server-list" id="server-list">
+            <details class="server">
+                <summary>
+                    <span>Server name<span>
+                </summary>
+                <ul>
+                    <li>channel</li>
+                    <li>channel</li>
+                    <li>channel</li>
+                    <li>channel</li>
+                    <li>channel</li>
+                    <li>channel</li>
+                </ul>
+            </details>
+            <details class="server">
+                <summary>
+                    <span>Server name... 2!<span>
+                </summary>
+                <ul>
+                    <li class="selected">channel</li>
+                    <li>channel</li>
+                    <li>channel</li>
+                    <li>channel</li>
+                    <li>channel</li>
+                    <li>channel</li>
+                </ul>
+            </details>
+        </div>
+        <div class="channel">
+            <div class="header">
+                <input disabled value="Channel description goes here lol">
+            </div>
+            <div id="messages" class="message-list">
+                <div class="message">
+                    <div class="left">
+                        <span class="timestamp">10:29:32</span>
+                        <span class="username">extremelylongusernamethatspans32</span>
+                    </div>
+                    <div class="right">
+                        <p>This is a message that should wrap around the container that I made, surely that will happen</p>
+                    </div>
+                </div>
+                <div class="message system">
+                    <div class="left">
+                        <span class="timestamp">10:29:32</span>
+                        <span class="username">*</span>
+                    </div>
+                    <div class="right">
+                        <p>This is a message that should wrap around the container that I made, surely that will happen</p>
+                    </div>
+                </div>
+            </div>
+            <div class="composer">
+                <form>
+                    <span>username</span>
+                    <input></input>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="js/login.js" type="module"></script>
+</body>
+<style>
+    body {
+        font-family: monospace;
+        padding: 0;
+        margin: 0;
+
+        width: 100vw;
+        height: 100dvh;
+    }
+    #debug-overlay {
+        background: rgba(0,0,0,.6);
+        color: white;
+        position: absolute;
+        width: 20vh;
+
+        top: 0;
+        right: 0;
+        padding: .5rem;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    .sidelayout {
+        display: grid;
+        grid-template-columns: 32ch 1fr; /* TODO: 3rd column for members */
+        height: 100%;
+
+        background: oklch(0.962 0 196.59);
+
+        & > div:first-child {
+            margin: .4rem;
+            background: oklch(0.9837 0 196.59);
+            border: 1px solid oklch(0.8968 0 196.59);
+        }
+    }
+    .server-list {
+        overflow-y: auto;
+        max-height: calc(100dvh - .8rem);
+        & details.server {
+            user-select: none;
+            &[open] summary::before {
+                transform: rotate(90deg);
+                transform-origin: 50%;
+            }
+
+            ::marker {
+                content: "";
+            }
+
+
+            & summary {
+                padding-block: .3rem;
+                padding-left: 3.5ch;
+                position: relative;
+
+                &::before {
+                    content: "▷";
+                    position: absolute;
+                    height: auto;
+                    width: fit-content;
+                    left: 1ch;
+                }
+
+
+                & span {
+                    display: inline-flex;
+                    align-items: center;
+
+                    gap: 1ch;
+
+                    & img {
+                        width: 18px;
+                    }
+                }
+            }
+
+            &.selected summary {
+                background-color: grey;
+                color: white;
+            }
+
+            & ul {
+                list-style: none;
+                margin: 0;
+                padding-left: 0;
+                position: relative;
+                list-style-type: none;
+                & li {
+                    position: relative;
+                    padding-left: 2em;
+                    line-height: 1em;
+                    padding-block: .3rem;
+
+                    display: flex-inline;
+                    align-items: center;
+
+                    & img {
+                        width: 12px;
+                    }
+
+                    &::before {
+                        content: '';
+                          position: absolute;
+                          top: 0.8em;
+                          left: 1.5ch;
+                          width: 0.8em;
+                          height: 0;
+                          border-top: 1px dashed black;
+                    }
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: 1.5ch;
+                        height: 100%;
+                        border-left: 1px dashed black;
+                    }
+                    &:last-child::after {
+                        height: 0.9em;
+                    }
+                    &.selected {
+                        background-color: grey;
+                        color: white;
+                    }
+                }
+            }
+        }
+    }
+    .channel {
+        display: grid;
+        grid-template-rows: 30px calc(100dvh - ((.5rem * 2) + (.2rem * 3) + 30px + 20px)) 20px;
+        padding: .5rem;
+        gap: .2rem;
+
+        & > div:not(.composer) {
+            background: oklch(0.9837 0 196.59);
+            border: 1px solid oklch(0.8968 0 196.59);
+        }
+
+        & .header {
+            display: flex;
+
+            & input { width: 100%; }
+        }
+
+        & .composer {
+            & form {
+                display: flex;
+                flex-wrap: no-wrap;
+                gap: 1ch;
+                padding-left: 2px;
+
+                align-items: center;
+                & input {
+                    width: 100%;
+                }
+            }
+        }
+    }
+    .message-list {
+        min-width: 100%;
+        overflow-y: auto;
+        background-color: oklch(0.9596 0 132.93);
+
+        & .message {
+            display: grid;
+            grid-template-columns: 44ch 1fr;
+
+            &.system :is(.username, .right) {
+                color: oklch(0.7369 0.2343 53.51);
+            }
+
+            & .left {
+                & .username {
+                    float: right;
+                    margin-right: 1ch;
+                }
+                border-right: 1px solid black;
+            }
+            & .right{
+                max-width: max-content;
+                overflow-wrap: break-word;
+                & :first-child {
+                    margin-top: 0;
+                }
+
+                & :last-child {
+                    margin-bottom: 0;
+                }
+
+                padding-left: 1ch;
+            }
+        }
+    }
+
+    .timestamp {
+        &::before {
+            content: "[";
+        }
+        &::after {
+            content: "]";
+        }
+    }
+
+    #events .event {
+        &.disconnected {
+            background: oklch(0.7 0.2039 28.24);
+        }
+
+        &.connected {
+            background: oklch(0.7608 0.1422 145.76);
+        }
+
+        overflow: hidden;
+        background: oklch(0.7608 0.0337 214.59);
+    }
+</style>
+</html>
